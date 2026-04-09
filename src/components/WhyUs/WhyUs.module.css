@@ -1,0 +1,123 @@
+.whyUsSection {
+  padding: 100px 0;
+  background-color: var(--light-gray);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.subtitle {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.header h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--primary);
+}
+
+.featuresList {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.reversed {
+  flex-direction: row-reverse;
+}
+
+.iconBox {
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  background: var(--primary);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  box-shadow: 10px 10px 0px var(--gold);
+}
+
+.textBox h3 {
+  font-size: 1.8rem;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.textBox p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 600px;
+}
+
+@media (max-width: 1366px) {
+  .whyUsSection {
+    padding: 80px 0;
+  }
+
+  .header {
+    margin-bottom: 60px;
+  }
+
+  .featuresList {
+    gap: 48px;
+  }
+
+  .featureItem {
+    gap: 40px;
+  }
+
+  .iconBox {
+    width: 84px;
+    height: 84px;
+  }
+
+  .textBox h3 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .featureItem,
+  .reversed {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .iconBox {
+    width: 80px;
+    height: 80px;
+  }
+
+  .whyUsSection {
+    padding: 60px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .iconBox {
+    width: 64px;
+    height: 64px;
+  }
+
+  .whyUsSection {
+    padding: 40px 0;
+  }
+}

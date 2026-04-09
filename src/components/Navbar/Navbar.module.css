@@ -1,0 +1,169 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 25px 0;
+  transition: var(--transition-smooth);
+  background: transparent;
+}
+
+.scrolled {
+  padding: 15px 0;
+  background: rgba(10, 22, 40, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.navContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+}
+
+.logoIcon {
+  color: var(--gold);
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.sub {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.desktopMenu {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.desktopMenu li a {
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.desktopMenu li a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: var(--transition-smooth);
+}
+
+.desktopMenu li a:hover {
+  color: var(--gold);
+}
+
+.desktopMenu li a:hover::after {
+  width: 100%;
+}
+
+.ctaButton {
+  background: var(--gold);
+  color: var(--white) !important;
+  padding: 10px 20px;
+  border-radius: 2px;
+  font-weight: 600 !important;
+  transition: var(--transition-smooth);
+}
+
+.ctaButton:hover {
+  background: var(--gold-hover);
+  transform: translateY(-2px);
+}
+
+.mobileToggle {
+  display: none;
+  color: var(--white);
+}
+
+.mobileMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: var(--primary);
+  padding: 20px;
+  border-top: 1px solid rgba(184, 134, 11, 0.2);
+}
+
+.mobileLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+}
+
+.mobileLinks a {
+  color: var(--white);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.mobileCta {
+  display: inline-block;
+  background: var(--gold);
+  padding: 12px 30px;
+  border-radius: 2px;
+  width: 100%;
+}
+
+@media (max-width: 1366px) {
+  .navbar {
+    padding: 20px 0;
+  }
+
+  .scrolled {
+    padding: 12px 0;
+  }
+
+  .desktopMenu {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .desktopMenu {
+    display: none;
+  }
+
+  .mobileToggle {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .name {
+    font-size: 1rem;
+  }
+  .sub {
+    font-size: 0.6rem;
+  }
+}

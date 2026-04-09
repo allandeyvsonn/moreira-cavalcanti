@@ -1,0 +1,137 @@
+.areasSection {
+  padding: 100px 0;
+  background-color: var(--white);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.subtitle {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+}
+
+.header h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.separator {
+  height: 2px;
+  background: var(--gold);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.card {
+  background: var(--white);
+  padding: 40px;
+  border: 1px solid rgba(10, 22, 40, 0.05);
+  position: relative;
+  transition: var(--transition-smooth);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.cardIcon {
+  color: var(--gold);
+  margin-bottom: 25px;
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.itemList li {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.itemList li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.cardBorder {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--gold);
+  transition: var(--transition-smooth);
+}
+
+.card:hover .cardBorder {
+  width: 100%;
+}
+
+@media (max-width: 1366px) {
+  .areasSection {
+    padding: 80px 0;
+  }
+
+  .card {
+    padding: 32px;
+  }
+
+  .card h3 {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .areasSection {
+    padding: 60px 0;
+  }
+
+  .card {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .areasSection {
+    padding: 40px 0;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
