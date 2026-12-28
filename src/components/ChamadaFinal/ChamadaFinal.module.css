@@ -1,0 +1,83 @@
+.chamada {
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  min-height: 40rem;
+  overflow: clip;
+}
+
+.palco {
+  position: absolute;
+  inset: 0;
+}
+
+.texto {
+  position: relative;
+  z-index: 1;
+}
+
+.texto::before {
+  position: absolute;
+  inset: -20% 42% -20% -10%;
+  z-index: -1;
+  content: '';
+  background: radial-gradient(
+    closest-side,
+    rgb(243 233 218 / 90%) 45%,
+    rgb(243 233 218 / 60%) 72%,
+    transparent
+  );
+}
+
+.texto h2 {
+  max-width: 8.6em;
+  font-size: clamp(2.6rem, min(5.6vw, 11vh), 6.4rem);
+}
+
+.texto p {
+  max-width: 28rem;
+  margin: 1.4rem 0 2rem;
+  font-size: var(--texto-g);
+  font-weight: 520;
+}
+
+@media (width < 860px) {
+  .chamada {
+    align-items: end;
+    padding-bottom: 2rem;
+  }
+
+  .texto::before {
+    inset: -6rem 0 -2rem;
+    background: linear-gradient(transparent, rgb(238 226 208 / 92%) 7rem, rgb(238 226 208 / 96%));
+  }
+
+  .texto h2 {
+    font-size: clamp(2.3rem, 10.4vw, 4.4rem);
+  }
+
+  .texto p {
+    margin: 0.9rem 0 1.3rem;
+  }
+
+  .texto :global(.botao) {
+    width: 100%;
+  }
+}
+
+/* O texto se apaga antes de passar por baixo do menu. */
+@supports (animation-timeline: view()) {
+  .texto {
+    animation: apagar linear both;
+    animation-timeline: view();
+    animation-range: exit-crossing -14% exit-crossing 24%;
+  }
+
+  @keyframes apagar {
+    to {
+      opacity: 0;
+    }
+  }
+}

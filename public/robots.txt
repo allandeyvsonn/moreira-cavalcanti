@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moreira-cavalcanti.pages.dev/sitemap.xml
