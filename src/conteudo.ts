@@ -60,21 +60,21 @@ export const DIFERENCIAIS = [
   },
   {
     id: 'assinatura',
-    imagem: 'Assinatura em pergaminho ao lado de um lacre de cera',
+    imagem: 'Contrato assinado em pergaminho, com lacre de cera',
     titulo: 'Atendimento 100% online',
     texto:
       'Tecnologia a favor da sua comodidade. Realizamos reuniões por vídeo e assinaturas digitais, permitindo que você resolva tudo de onde estiver.',
   },
   {
     id: 'prato',
-    imagem: 'Prato de uma balança de bronze suspenso por correntes',
+    imagem: 'Balança de bronze sobre uma mesa de pedra',
     titulo: 'Você só paga se ganhar',
     texto:
       'Em diversas áreas, trabalhamos com honorários ad exitum. Isso significa que nossa remuneração está atrelada ao sucesso da sua causa.',
   },
   {
-    id: 'lacre',
-    imagem: 'Lacre de cera vermelha com a balança da justiça',
+    id: 'temis',
+    imagem: 'Busto de Têmis em mármore com a venda vermelha',
     titulo: 'Equipe especializada',
     texto:
       'Contamos com advogados focados exclusivamente em suas áreas de atuação, garantindo um conhecimento profundo e atualizado da legislação.',

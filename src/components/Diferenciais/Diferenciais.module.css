@@ -10,9 +10,10 @@
 
 .vitrine {
   position: sticky;
-  top: 0;
+  /* Abaixo do menu, que é opaco nesta seção. */
+  top: 4.75rem;
   align-self: start;
-  height: 100vh;
+  height: calc(100vh - 4.75rem);
   margin-left: calc(var(--margem) * -1);
   overflow: hidden;
 }
@@ -27,7 +28,7 @@
   transition:
     opacity 0.7s,
     scale 1.6s var(--saida);
-  scale: 1.12;
+  scale: 1.05;
 }
 
 .vitrine img[data-atual] {
@@ -99,7 +100,7 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1;
     margin-bottom: 1.3rem;
     object-fit: cover;
     border-radius: 2px;

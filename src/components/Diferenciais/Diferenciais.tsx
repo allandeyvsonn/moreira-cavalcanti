@@ -33,8 +33,8 @@ export default function Diferenciais() {
               key={d.id}
               src={`/detalhes/${d.id}.webp`}
               alt={d.imagem}
-              width="900"
-              height="1125"
+              width="1080"
+              height="1350"
               loading="lazy"
               data-atual={i === atual || undefined}
             />
@@ -49,8 +49,8 @@ export default function Diferenciais() {
                   className={styles.miudo}
                   src={`/detalhes/${d.id}.webp`}
                   alt={d.imagem}
-                  width="900"
-                  height="1125"
+                  width="1080"
+                  height="1350"
                   loading="lazy"
                 />
                 <h3>{d.titulo}</h3>

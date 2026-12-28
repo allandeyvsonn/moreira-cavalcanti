@@ -2,7 +2,7 @@
 
     python3 scripts/cena/detalhes.py pasta-assada pergaminho.png pasta-de-saida nome...
 
-Nomes: chave, assinatura, prato, lacre e selo. A luz é o panorama do salão
+Nomes: chave, assinatura, prato, temis e selo. A luz é o panorama do salão
 (ambiente.npy, de salao.py) e pergaminho.png é a textura feita em src/cena/pecas.ts.
 """
 import math
@@ -19,8 +19,13 @@ from pecas import PECAS, fechar, mat  # noqa: E402
 
 def cena(assada, folha, nome):
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    if nome == "temis":
+        return temis(folha)
     peca = "balanca" if nome == "prato" else "civil"
     PECAS[peca]()
+    if nome == "assinatura":
+        for o in [o for o in bpy.data.objects if o.name.startswith("chave")]:
+            bpy.data.objects.remove(o)
     fechar(nome == "prato")
     if nome == "prato":
         for n, x in (("prato-e", -0.645), ("prato-d", 0.645)):
@@ -36,6 +41,30 @@ def cena(assada, folha, nome):
         t = p.node_tree.nodes.new("ShaderNodeTexImage")
         t.image = bpy.data.images.load(folha)
         p.node_tree.links.new(t.outputs[0], b.inputs["Base Color"])
+
+
+def temis(folha):
+    """Busto de temis.py: temis.glb e as texturas ficam na pasta do pergaminho."""
+    pasta = os.path.dirname(os.path.abspath(folha)) + "/temis"
+    bpy.ops.import_scene.gltf(filepath=f"{pasta}/temis.glb")
+    for m in bpy.data.materials:
+        m.use_nodes = True
+        nos, ligar = m.node_tree.nodes, m.node_tree.links.new
+        b = next(n for n in nos if n.type == "BSDF_PRINCIPLED")
+        b.inputs["Metallic"].default_value = 0
+        if not m.name.startswith("marmore"):
+            b.inputs["Base Color"].default_value = (0.36, 0.018, 0.016, 1)
+            b.inputs["Roughness"].default_value = 0.7
+            continue
+        b.inputs["Roughness"].default_value = 0.42
+        cor, rel = nos.new("ShaderNodeTexImage"), nos.new("ShaderNodeTexImage")
+        cor.image = bpy.data.images.load(f"{pasta}/temis-cor.webp")
+        rel.image = bpy.data.images.load(f"{pasta}/temis-normal.webp")
+        rel.image.colorspace_settings.name = "Non-Color"
+        n = nos.new("ShaderNodeNormalMap")
+        ligar(cor.outputs[0], b.inputs["Base Color"])
+        ligar(rel.outputs[0], n.inputs["Color"])
+        ligar(n.outputs[0], b.inputs["Normal"])
 
 
 def luz(assada, s):
@@ -73,10 +102,10 @@ def mesa():
 
 # Câmera, alvo, lente e abertura de cada close.
 CLOSES = {
-    "chave": ((-0.62, -1.25, 0.62), (-0.24, -0.2, 0.42), 62, 5.6),
-    "assinatura": ((0.34, -1.05, 0.62), (0.0, -0.05, 0.27), 74, 5.6),
-    "prato": ((-1.35, -1.7, 0.98), (-0.56, 0, 0.88), 62, 4.0),
-    "lacre": ((0.46, -0.72, 0.52), (0.175, -0.06, 0.33), 78, 8.0),
+    "chave": ((-1.25, -2.55, 0.95), (-0.02, -0.05, 0.45), 47, 4.0),
+    "assinatura": ((0.95, -2.5, 0.62), (0.03, -0.05, 0.45), 46, 4.0),
+    "prato": ((-1.9, -4.3, 1.25), (0.0, 0, 0.82), 52, 2.8),
+    "temis": ((-1.3, -4.2, 0.95), (0.04, 0, 0.74), 62, 2.8),
     "selo": ((0.18, -2.0, 0.36), (0.18, 0, 0.36), 50, 0),
 }
 
@@ -99,7 +128,7 @@ if __name__ == "__main__":
         if f:
             mesa()
             c.dof.use_dof, c.dof.focus_distance, c.dof.aperture_fstop = True, d.length, f / 6
-            s.render.resolution_x, s.render.resolution_y = 900, 1125
+            s.render.resolution_x, s.render.resolution_y = 1080, 1350
         else:
             c.type, c.ortho_scale = "ORTHO", 0.205
             s.render.film_transparent = True
